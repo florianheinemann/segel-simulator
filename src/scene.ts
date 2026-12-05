@@ -488,7 +488,7 @@ export class View {
   resize() {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
     const pr = Math.min(window.devicePixelRatio || 1, 2);
-    const key = `${w}x${h}@${pr}/${this.insets.map((i) => i.ctx.canvas.clientWidth).join('/')}`;
+    const key = `${w}x${h}@${pr}/${this.insets.map((i) => Math.round(i.ctx.canvas.getBoundingClientRect().width)).join('/')}`;
     if (key === this.sized || w === 0 || h === 0) return;
     this.sized = key;
     this.renderer.setPixelRatio(pr);
@@ -500,7 +500,7 @@ export class View {
     // jede Lupe in ihrer eigenen Größe
     for (const { ctx } of this.insets) {
       const c = ctx.canvas;
-      c.width = c.height = Math.min(Math.round(c.clientWidth * pr), Math.floor(Math.min(w, h) * pr));
+      c.width = c.height = Math.min(Math.round(c.getBoundingClientRect().width * pr), Math.floor(Math.min(w, h) * pr));
     }
   }
 

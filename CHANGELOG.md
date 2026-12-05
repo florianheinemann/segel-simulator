@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 – 2026-12-05
+
+- Am Rechner nutzbar: Die Bedienung (Lupen, Instrumente, Knöpfe, Menü) wächst mit der Fenstergröße
+- Tastatur vollständig: 1–9 geben die Kommandos (Ziffer steht auf dem Knopf), Umschalt + ←/→ legt je 1° Ruder,
+  ↓ mittschiffs, K Kommandotafel, Z Zeitlupe, V Blick voraus, F Fäden-Lupe, Esc Menü
+- Maus: Zeiger zeigt Ziehen und Klicken an, Knöpfe reagieren beim Überfahren und nennen ihr Tastenkürzel
+- Behoben: Gehaltene Tasten liefen weiter, wenn das Fenster den Fokus verlor; Strg/Cmd-Kürzel bedienten die Schoten;
+  die Leertaste hob bei offenem Menü die Pause auf
+- „Bitte ins Querformat drehen“ erscheint nur noch auf Touch-Geräten, nicht in schmalen Fenstern
+- Im Kursmodus lädt sich die App bei einer neuen Version nicht mehr mitten in der Fahrt neu
+
 ## 0.3.8 – 2026-11-15
 
 - Draufsicht wieder groß links in der Mitte; Fäden-Lupe in normaler Größe oben neben dem Verklicker, leicht überlappend

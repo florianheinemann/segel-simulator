@@ -2,8 +2,8 @@
 
 Ein kleiner 3D-Trainer für die Segelintuition aus Sicht des Rudergängers einer
 Fahrtenyacht (Sloop, ein mittiges Ruder, Radsteuerung). Läuft komplett im
-Browser, ist auf das iPhone im Querformat ausgelegt und lässt sich zum
-Home-Bildschirm hinzufügen.
+Browser – auf dem iPhone im Querformat (zum Home-Bildschirm hinzufügbar) ebenso
+wie am Rechner mit Maus und Tastatur.
 
 **Lernziele**
 
@@ -78,6 +78,28 @@ einstellbar. Die Küste mit ihren Landmarken (Leuchtturm, Kirche, Windräder,
 Funkmast) liegt rund 7 km entfernt. Wer ihr auf etwa die Hälfte nahekommt, wird
 in die Reviermitte zurückgesetzt.
 
+## Am Rechner
+
+Die Bedienung wächst mit der Fenstergröße. Mit der Maus über die See ziehen =
+umsehen; alle Knöpfe zeigen ihr Tastenkürzel, wenn man darüber stehen bleibt.
+
+| Taste | Wirkung |
+| --- | --- |
+| ← / → | Ruder legen (gedrückt halten); mit Umschalt je Druck 1° |
+| ↓ | Ruder mittschiffs |
+| Q / A | Großschot dicht / fieren |
+| W / S | Fockschot dicht / fieren |
+| 1–9 | Kommandos in der Reihenfolge der Tafel (die Ziffer steht auf dem Knopf) |
+| K | Kommandotafel ein/aus |
+| Leertaste | Pause |
+| Z | Zeitlupe |
+| V | Blick voraus |
+| F | Fäden-Lupe zwischen Fock und Groß wechseln |
+| Esc | Auswertung schließen, Menü öffnen/schließen |
+
+In Chrome und Edge lässt sich die Seite über das Symbol in der Adresszeile als
+eigene App installieren.
+
 ## Auf dem iPhone installieren
 
 1. Die Seite in Safari öffnen.
@@ -89,7 +111,7 @@ Die App läuft dann im Vollbild und nach dem ersten Laden auch offline.
 **Aktualisierung:** Die App prüft beim Start und jedes Mal, wenn sie aus dem
 Hintergrund zurückkommt, ob online ein neuerer Build liegt (`version.json`), und
 lädt sich dann selbst neu. Ohne Verbindung läuft die zuletzt geladene Version
-weiter. Welche Version läuft, steht im Menü (☰) neben dem Titel.
+weiter. Im Kursmodus wartet die Aktualisierung, damit die Fahrt nicht verloren geht. Welche Version läuft, steht im Menü (☰) neben dem Titel.
 
 Wer Icon oder Startbild ändert, muss die App vom Home-Bildschirm löschen und neu
 hinzufügen – iOS übernimmt beides nur beim Hinzufügen.

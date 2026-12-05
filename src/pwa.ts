@@ -30,7 +30,8 @@ async function keepAwake() {
   }
 }
 
-export function initPwa() {
+/** busy(): läuft gerade etwas, das ein Neuladen zerstören würde? Dann wartet die Aktualisierung. */
+export function initPwa(busy: () => boolean = () => false) {
   const dev = __BUILD__.startsWith('dev') || (import.meta as unknown as { env: { DEV: boolean } }).env.DEV;
   if (!dev && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
@@ -42,9 +43,9 @@ export function initPwa() {
     if (document.visibilityState !== 'visible') return;
     void wakeLock;
     keepAwake();
-    if (!dev) checkForUpdate();
+    if (!dev && !busy()) checkForUpdate();
   });
   addEventListener('pageshow', (e) => {
-    if (e.persisted && !dev) checkForUpdate();
+    if (e.persisted && !dev && !busy()) checkForUpdate();
   });
 }

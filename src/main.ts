@@ -72,13 +72,41 @@ document.querySelectorAll<HTMLButtonElement>('[data-sheet]').forEach((b) => {
 
 // ---- Tastatur -----------------------------------------------------------------
 const keys = new Set<string>();
+const HELD = ['arrowleft', 'arrowright', 'q', 'a', 'w', 's'];
 addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target instanceof HTMLInputElement && e.target !== wheel) return;
   const k = e.key.toLowerCase();
-  if (k === ' ') { setPaused(!paused); e.preventDefault(); return; }
-  if (['arrowleft', 'arrowright', 'q', 'a', 'w', 's'].includes(k)) { keys.add(k); e.preventDefault(); }
+  if (k === 'escape') {
+    if (!$('report').hidden) $('report').hidden = true; else openMenu(!!menu.hidden);
+    e.preventDefault(); return;
+  }
+  if (!menu.hidden) return;
+  // Umschalt + Pfeil: je Druck 1° Ruder
+  if (e.shiftKey && (k === 'arrowleft' || k === 'arrowright')) {
+    setRudder(Math.round(sim.rudder) + (k === 'arrowleft' ? -1 : 1));
+    e.preventDefault(); return;
+  }
+  if (HELD.includes(k)) { keys.add(k); e.preventDefault(); return; }
+  if (e.repeat) { if (k === ' ') e.preventDefault(); return; }
+  const cmd = e.code.startsWith('Digit') || e.code.startsWith('Numpad') ? COMMANDS[+e.code.slice(-1) - 1] : undefined;
+  if (cmd) {
+    crew.command(cmd.id);
+    const b = cmds.querySelector<HTMLElement>(`[data-cmd="${cmd.id}"]`);
+    b?.classList.add('on');
+    setTimeout(() => b?.classList.remove('on'), 180);
+  } else if (k === ' ') setPaused(!paused);
+  else if (k === 'arrowdown') setRudder(0);
+  else if (k === 'z') $('speedBtn').click();
+  else if (k === 'k') $('cmdBtn').click();
+  else if (k === 'v') view.recentering = true;
+  else if (k === 'f') $('tellInset').click();
+  else return;
+  e.preventDefault();
 });
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+// Fenster verliert den Fokus: gehaltene Tasten loslassen, sonst läuft Ruder oder Schot weiter
+addEventListener('blur', () => keys.clear());
 function applyKeys(dt: number) {
   if (keys.has('arrowleft')) setRudder(sim.rudder - 25 * dt);
   if (keys.has('arrowright')) setRudder(sim.rudder + 25 * dt);
@@ -89,6 +117,8 @@ function applyKeys(dt: number) {
   keyMain = m !== null; keyJib = j !== null;
 }
 let keyMain = false, keyJib = false;
+// Kürzel nur zeigen, wo es Maus und Tastatur gibt
+document.body.classList.toggle('keys', matchMedia('(hover: hover) and (pointer: fine)').matches);
 
 // ---- Pause und Zeitlupe -------------------------------------------------------
 function setPaused(p: boolean) {
@@ -109,14 +139,14 @@ $('speedBtn').addEventListener('click', () => {
 // ---- Umsehen ------------------------------------------------------------------
 const gl = $('gl');
 let drag: { id: number; x: number; y: number } | null = null;
-gl.addEventListener('pointerdown', (e) => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; view.recentering = false; gl.setPointerCapture(e.pointerId); });
+gl.addEventListener('pointerdown', (e) => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; view.recentering = false; gl.setPointerCapture(e.pointerId); gl.classList.add('drag'); });
 gl.addEventListener('pointermove', (e) => {
   if (!drag || drag.id !== e.pointerId) return;
   view.lookYaw = Math.max(-2.6, Math.min(2.6, view.lookYaw + (e.clientX - drag.x) * 0.005));
   view.lookPitch = Math.max(-0.6, Math.min(1.3, view.lookPitch + (e.clientY - drag.y) * 0.005));
   drag.x = e.clientX; drag.y = e.clientY;
 });
-for (const ev of ['pointerup', 'pointercancel']) gl.addEventListener(ev, () => { drag = null; });
+for (const ev of ['pointerup', 'pointercancel']) gl.addEventListener(ev, () => { drag = null; gl.classList.remove('drag'); });
 // Der Blick bleibt stehen, wo man ihn hingezogen hat – dieser Knopf schwenkt zurück nach voraus
 const lookBtn = $('lookReset');
 lookBtn.addEventListener('click', () => { view.recentering = true; });
@@ -221,9 +251,11 @@ function updateMarkTag() {
 }
 $('report').addEventListener('click', () => ($('report').hidden = true));
 const cmds = $('cmds');
-for (const c of COMMANDS) {
+for (const [i, c] of COMMANDS.entries()) {
   const b = document.createElement('button');
-  b.textContent = c.label;
+  const kbd = document.createElement('kbd');
+  kbd.textContent = String(i + 1);
+  b.append(kbd, c.label);
   b.dataset.cmd = c.id;
   b.addEventListener('click', () => crew.command(c.id));
   cmds.appendChild(b);
@@ -365,7 +397,13 @@ $('ver').textContent = `v${__APP_VERSION__} · Build ${__BUILD__.split('+')[1]}`
 syncMenu();
 
 // ---- Hauptschleife ---------------------------------------------------------------
-addEventListener('resize', () => view.resize());
+// Bedienung wächst auf großen Bildschirmen mit; Telefon und kleines Tablet bleiben bei 1
+function fitUi() {
+  const ui = Math.max(1, Math.min(innerHeight / 720, innerWidth / 1150, 2.6));
+  document.documentElement.style.setProperty('--ui', ui.toFixed(3));
+}
+addEventListener('resize', () => { fitUi(); view.resize(); });
+fitUi();
 view.resize();
 let last = performance.now(), hudT = 0;
 function frame(now: number) {
@@ -393,5 +431,6 @@ requestAnimationFrame((t) => {
   boot.classList.add('gone');
   setTimeout(() => boot.remove(), 500);
 });
-initPwa();
+// im Kursmodus nicht mitten in der Fahrt neu laden
+initPwa(() => !!course);
 

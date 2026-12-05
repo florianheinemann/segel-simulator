@@ -29,7 +29,7 @@
 
 <div id="hud">
   <div id="topbar">
-    <button id="menuBtn" aria-label="Menü">☰</button>
+    <button id="menuBtn" aria-label="Menü" title="Menü (Esc)">☰</button>
     <div class="tile"><span class="lbl">Kompass</span><b id="iHdg">000°</b></div>
     <div class="tile"><span class="lbl">FdW</span><b id="iStw">0.0</b><span class="unit">kn</span></div>
     <div class="tile wind">
@@ -51,16 +51,16 @@
     <div id="course" hidden></div>
   </div>
   <div id="markTag" hidden></div>
-  <button id="lookReset" hidden>⟲ Blick voraus</button>
+  <button id="lookReset" title="Taste V" hidden>⟲ Blick voraus</button>
   <div id="tools">
-    <button id="pauseBtn" aria-label="Pause">⏸</button>
-    <button id="speedBtn" aria-label="Zeitlupe">1×</button>
-    <button id="cmdBtn">Kommandos</button>
+    <button id="pauseBtn" aria-label="Pause" title="Pause (Leertaste)">⏸</button>
+    <button id="speedBtn" aria-label="Zeitlupe" title="Zeitlupe (Z)">1×</button>
+    <button id="cmdBtn" title="Kommandotafel (K), Kommandos mit 1–9">Kommandos</button>
   </div>
   <div id="cmds" hidden></div>
   <div id="report" hidden></div>
 
-  <div class="inset" id="tellInset"><canvas id="insTell"></canvas></div>
+  <div class="inset" id="tellInset" title="Fock / Groß wechseln (F)"><canvas id="insTell"></canvas></div>
   <svg id="topview" viewBox="-50 -50 100 100" aria-hidden="true">
     <circle r="47" class="tvbg"/>
     <g id="tvMark"><circle cx="0" cy="-43" r="4" class="mark"/></g>
@@ -78,21 +78,21 @@
     <div class="sheet" id="sheetMain">
       <span class="lbl">Großschot</span>
       <div class="bar"><i id="barMain"></i></div>
-      <div class="btns"><button data-sheet="main" data-dir="-1">fieren</button><button data-sheet="main" data-dir="1">dicht</button></div>
+      <div class="btns"><button data-sheet="main" data-dir="-1" title="Taste A">fieren</button><button data-sheet="main" data-dir="1" title="Taste Q">dicht</button></div>
     </div>
     <div id="wheelBox">
       <div id="rudLbl">Ruder mittschiffs</div>
       <div id="wheelRow">
-        <button class="nudge" data-nudge="-1" aria-label="1 Grad nach Backbord">◀ 1°</button>
+        <button class="nudge" data-nudge="-1" aria-label="1 Grad nach Backbord" title="Umschalt + ←">◀ 1°</button>
         <div id="wheelTrack"><input id="wheel" type="range" min="-35" max="35" step="0.5" value="0" aria-label="Ruder"></div>
-        <button class="nudge" data-nudge="1" aria-label="1 Grad nach Steuerbord">1° ▶</button>
+        <button class="nudge" data-nudge="1" aria-label="1 Grad nach Steuerbord" title="Umschalt + →">1° ▶</button>
       </div>
-      <div class="ends"><span>Bb</span><button id="center">⊙ mittschiffs</button><span>Stb</span></div>
+      <div class="ends"><span>Bb</span><button id="center" title="Taste ↓">⊙ mittschiffs</button><span>Stb</span></div>
     </div>
     <div class="sheet" id="sheetJib">
       <span class="lbl">Fockschot</span>
       <div class="bar"><i id="barJib"></i></div>
-      <div class="btns"><button data-sheet="jib" data-dir="-1">fieren</button><button data-sheet="jib" data-dir="1">dicht</button></div>
+      <div class="btns"><button data-sheet="jib" data-dir="-1" title="Taste S">fieren</button><button data-sheet="jib" data-dir="1" title="Taste W">dicht</button></div>
     </div>
   </div>
   <div id="crewNote">Crew trimmt die Segel</div>
@@ -128,10 +128,11 @@
       <button id="restart">Neu starten</button>
       <button id="closeMenu" class="primary">Weiter segeln</button>
     </div>
-    <p class="help">Lupen: oben rechts der Verklicker, daneben die Windfäden (antippen wechselt zwischen Fock und Groß), links die Draufsicht – blauer Pfeil = scheinbarer Wind, gestrichelt = wahrer Wind, oranger Punkt = nächste Tonne, oranger Pfeil = Strom.</p>
+    <p class="help">Lupen: oben rechts der Verklicker, daneben die Windfäden (antippen oder anklicken wechselt zwischen Fock und Groß), links die Draufsicht – blauer Pfeil = scheinbarer Wind, gestrichelt = wahrer Wind, oranger Punkt = nächste Tonne, oranger Pfeil = Strom.</p>
     <p class="help">Kurs abfahren: vier Tonnen im Viereck – aufkreuzen zur Luvtonne, Halbwind, raumschots zur Leetonne, Halbwind ins Ziel. Eine Tonne gilt als erreicht, wenn du näher als 40 m herankommst.</p>
     <p class="help">Manöver: „Kommandos“ öffnet die Tafel. Die Crew arbeitet nur auf Kommando – auch die Fock geht erst mit „Über die Fock!“ über. Mit „Schoten im Manöver selbst bedienen“ (ab Stufe 2) sagt die Crew nur an, und du holst und fierst selbst.</p>
-    <p class="help">Rad: Schieber bleibt stehen, wo du ihn loslässt; die Knöpfe daneben legen je 1° Ruder nach Bb/Stb (halten = weiter). Über die See ziehen = umsehen, „Blick voraus“ schwenkt zurück. Tastatur: ←/→ Ruder, Q/A Groß, W/S Fock, Leertaste Pause. ⏸ hält an, „1×“ schaltet auf halbe und viertel Geschwindigkeit.</p>
+    <p class="help">Rad: Schieber bleibt stehen, wo du ihn loslässt; die Knöpfe daneben legen je 1° Ruder nach Bb/Stb (halten = weiter). Über die See ziehen = umsehen, „Blick voraus“ schwenkt zurück. ⏸ hält an, „1×“ schaltet auf halbe und viertel Geschwindigkeit.</p>
+    <p class="help">Tastatur: ←/→ Ruder (mit Umschalt je 1°), ↓ mittschiffs, Q/A Groß dicht/fieren, W/S Fock dicht/fieren, 1–9 Kommandos in der Reihenfolge der Tafel, K Tafel ein/aus, Leertaste Pause, Z Zeitlupe, V Blick voraus, F Fäden-Lupe wechseln, Esc Menü.</p>
   </div>
 </div>
 
